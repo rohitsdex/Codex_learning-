@@ -1,0 +1,73 @@
+:root {
+  color-scheme: dark;
+  --bg: #08111f;
+  --panel: rgba(18, 31, 52, 0.82);
+  --panel-strong: #13233b;
+  --text: #eef6ff;
+  --muted: #a8b7ca;
+  --blue: #67e8f9;
+  --purple: #a78bfa;
+  --green: #86efac;
+  --border: rgba(255, 255, 255, 0.12);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(103, 232, 249, 0.22), transparent 32rem),
+    radial-gradient(circle at 80% 10%, rgba(167, 139, 250, 0.20), transparent 28rem),
+    var(--bg);
+  color: var(--text);
+}
+
+.shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0 56px; }
+.nav { display: flex; align-items: center; gap: 22px; margin-bottom: 58px; }
+.nav a { color: var(--muted); text-decoration: none; font-weight: 650; }
+.logo { margin-right: auto; font-size: 1.25rem; font-weight: 900; letter-spacing: -0.04em; }
+
+.hero { padding: 24px; border: 1px solid var(--border); border-radius: 32px; background: linear-gradient(135deg, rgba(19,35,59,.92), rgba(10,19,35,.7)); box-shadow: 0 28px 80px rgba(0,0,0,.28); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr); gap: 32px; align-items: center; }
+.eyebrow { color: var(--blue); font-weight: 850; text-transform: uppercase; letter-spacing: .16em; font-size: .78rem; }
+h1 { font-size: clamp(2.7rem, 7vw, 5.9rem); line-height: .92; letter-spacing: -.08em; margin: 12px 0 20px; }
+h2 { font-size: clamp(2rem, 4vw, 3.3rem); letter-spacing: -.055em; margin: 0; }
+h3 { margin-top: 0; font-size: 1.25rem; }
+.hero-copy { color: var(--muted); font-size: 1.2rem; max-width: 690px; line-height: 1.7; }
+
+.ask-card, .answer-card, .card, .privacy { border: 1px solid var(--border); border-radius: 24px; background: var(--panel); backdrop-filter: blur(18px); }
+.ask-card { margin-top: 34px; padding: 18px; }
+.ask-card label { display: block; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
+.ask-row { display: flex; gap: 12px; }
+input, button { border: 0; border-radius: 15px; font: inherit; }
+input { flex: 1; min-width: 0; padding: 15px 16px; color: var(--text); background: rgba(255,255,255,.08); outline: 1px solid transparent; }
+input:focus { outline-color: var(--blue); }
+button { cursor: pointer; padding: 15px 18px; color: #04111f; background: linear-gradient(135deg, var(--blue), var(--green)); font-weight: 850; }
+.answer-card { padding: 26px; }
+.tag { display: inline-flex; padding: 7px 11px; border-radius: 999px; background: rgba(134,239,172,.15); color: var(--green); font-weight: 800; }
+.answer-card p, .card p, .privacy li { color: var(--muted); line-height: 1.65; }
+.citations { padding: 0; list-style: none; display: grid; gap: 10px; }
+.citations li { padding: 12px; border-radius: 14px; background: rgba(255,255,255,.07); color: #dcecff; }
+
+.source-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin: 18px 0 70px; }
+.source-strip article { padding: 16px; border-radius: 18px; background: rgba(255,255,255,.07); font-weight: 850; }
+.source-strip span { display: block; color: var(--muted); font-size: .86rem; font-weight: 600; margin-top: 6px; }
+.section-heading { margin: 0 0 22px; }
+.cards, .meeting-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { padding: 22px; }
+.card li { margin: 12px 0; color: #d7e5f7; line-height: 1.5; }
+.priority { background: linear-gradient(135deg, rgba(103,232,249,.16), rgba(167,139,250,.14)); }
+.meeting { margin: 72px 0; }
+.meeting-grid { grid-template-columns: 1fr 1fr; }
+.questions { display: grid; gap: 12px; }
+.questions button { text-align: left; color: var(--text); background: rgba(255,255,255,.08); border: 1px solid var(--border); }
+.pipeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.pipeline span { padding: 18px 12px; text-align: center; border: 1px solid var(--border); border-radius: 16px; background: var(--panel-strong); color: #dcecff; font-weight: 800; }
+.privacy { display: grid; grid-template-columns: .9fr 1.1fr; gap: 24px; padding: 28px; margin-top: 72px; }
+
+@media (max-width: 920px) {
+  .hero-grid, .cards, .meeting-grid, .privacy { grid-template-columns: 1fr; }
+  .source-strip, .pipeline { grid-template-columns: repeat(2, 1fr); }
+  .ask-row { flex-direction: column; }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ContextOS — Personal AI Copilot</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="hero-title">
+        <nav class="nav" aria-label="Product navigation">
+          <span class="logo">ContextOS</span>
+          <a href="#brief">Daily brief</a>
+          <a href="#meeting">Meeting prep</a>
+          <a href="#privacy">Privacy</a>
+        </nav>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Privacy-first personal work memory</p>
+            <h1 id="hero-title">Search, prepare, remember, and act across your work apps.</h1>
+            <p class="hero-copy">ContextOS connects Gmail, Calendar, Drive, PDFs, Jira, GitHub, and approved meeting transcripts into a cited AI copilot for engineers and knowledge workers.</p>
+            <form class="ask-card" id="ask-form">
+              <label for="ask-input">Ask across connected context</label>
+              <div class="ask-row">
+                <input id="ask-input" value="What is blocking Project Atlas?" />
+                <button type="submit">Ask ContextOS</button>
+              </div>
+            </form>
+          </div>
+          <aside class="answer-card" aria-live="polite">
+            <span class="tag">Cited answer</span>
+            <h2 id="answer-title">Project Atlas is blocked by retry ownership and payment event idempotency.</h2>
+            <p id="answer-body">I found a Jira blocker, a GitHub PR waiting on review, and a design-doc gap around DLQ replay ownership. Confidence is medium because no final transcript confirms the decision.</p>
+            <ul class="citations" id="citations"></ul>
+          </aside>
+        </div>
+      </section>
+
+      <section class="source-strip" aria-label="Supported MVP sources">
+        <article>Gmail<span>Urgent asks and follow-ups</span></article>
+        <article>Calendar<span>Meeting context and attendees</span></article>
+        <article>Drive/PDF<span>Design docs and uploaded specs</span></article>
+        <article>Jira<span>Tickets, blockers, owners</span></article>
+        <article>GitHub<span>PRs, reviews, implementation</span></article>
+        <article>Transcripts<span>Approved meeting memory</span></article>
+      </section>
+
+      <section class="dashboard" id="brief">
+        <div class="section-heading">
+          <p class="eyebrow">Today at a glance</p>
+          <h2>Daily work brief</h2>
+        </div>
+        <div class="cards">
+          <article class="card priority">
+            <h3>Recommended focus</h3>
+            <ol>
+              <li>Resolve JIRA-182 retry design questions.</li>
+              <li>Review PR #431 before the architecture review.</li>
+              <li>Draft a follow-up asking for DLQ replay ownership.</li>
+            </ol>
+          </article>
+          <article class="card">
+            <h3>Pending action items</h3>
+            <ul>
+              <li>Confirm idempotency key strategy — owner: you</li>
+              <li>Share observability checklist — owner: Priya</li>
+              <li>Update payment retry doc — owner: Rahul</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Tracked decisions</h3>
+            <ul>
+              <li>Use Kafka for payment status events.</li>
+              <li>Do not auto-send external replies without approval.</li>
+              <li>Manual transcript upload is MVP-safe.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="meeting" id="meeting">
+        <div class="section-heading">
+          <p class="eyebrow">Pre-meeting intelligence</p>
+          <h2>Payments Retry Design Review</h2>
+        </div>
+        <div class="meeting-grid">
+          <article class="card">
+            <h3>Brief</h3>
+            <p>Purpose: align on retry, idempotency, failure recovery, and operational ownership for payments.</p>
+            <p>Related context: JIRA-182, PR #431, Retry Architecture Doc, prior transcript notes.</p>
+          </article>
+          <article class="card questions">
+            <h3>Suggested questions</h3>
+            <button data-question="How are retries made idempotent?">How are retries made idempotent?</button>
+            <button data-question="What happens if Kafka publish succeeds but the database update fails?">Kafka success but DB failure?</button>
+            <button data-question="Who owns DLQ replay and auditability?">Who owns DLQ replay?</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="architecture" aria-labelledby="architecture-title">
+        <div class="section-heading">
+          <p class="eyebrow">Backend-ready architecture</p>
+          <h2 id="architecture-title">Built around ingestion, retrieval, and grounded answers</h2>
+        </div>
+        <div class="pipeline">
+          <span>Connectors</span>
+          <span>Async ingestion</span>
+          <span>Normalize + chunk</span>
+          <span>Hybrid retrieval</span>
+          <span>Knowledge graph</span>
+          <span>Cited assistant</span>
+        </div>
+      </section>
+
+      <section class="privacy" id="privacy">
+        <div>
+          <p class="eyebrow">Safety boundary</p>
+          <h2>No covert recording. No risky actions without approval.</h2>
+        </div>
+        <ul>
+          <li>Explicit connector authorization and disconnect controls.</li>
+          <li>Delete raw files, chunks, embeddings, decisions, and action items.</li>
+          <li>Answers only use authorized and retained sources.</li>
+          <li>Assistant drafts actions, but waits for confirmation before sending or changing work systems.</li>
+        </ul>
+      </section>
+    </main>
+    <script src="src/app.js"></script>
+  </body>
+</html>
